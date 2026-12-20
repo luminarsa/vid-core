@@ -14,7 +14,7 @@ async function main() {
         version: '1.0.0',
 
         // Network
-        host: process.env.HOST ?? 'localhost',
+        host: process.env.HOST || '0.0.0.0',
         port: Number(process.env.PORT ?? 3000),
         publicUrl: process.env.PUBLIC_URL,
 
@@ -114,6 +114,10 @@ ${borderBottom}
 `);
 }
 
-main().catch(() => {
+main().catch((error: unknown) => {
+    console.error('[Startup] Application failed to start:', error);
+    if (error instanceof Error && error.stack) {
+        console.error(error.stack);
+    }
     process.exit(1);
 });
